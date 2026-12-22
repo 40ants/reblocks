@@ -16,8 +16,7 @@
 
 (defworkflow linter
   :on-pull-request t
-  ;; This job updates Qlot after setup. Start without a cached installation.
-  :cache nil
+  :cache t
   :jobs ((40ants-ci/jobs/linter:linter
           :check-imports t)))
 
@@ -41,7 +40,6 @@
 (defworkflow docs
   :on-push-to "master"
   :on-pull-request t
-  ;; This job updates Qlot after setup. Start without a cached installation.
-  :cache nil
+  :cache t
   :jobs ((40ants-ci/jobs/docs:build-docs
           :asdf-system "reblocks-docs")))

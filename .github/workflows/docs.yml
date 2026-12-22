@@ -26,7 +26,7 @@
           "uses": "40ants/setup-lisp@v4",
           "with": {
             "asdf-system": "reblocks-docs",
-            "cache": "false"
+            "cache": "true"
           }
         },
         {
