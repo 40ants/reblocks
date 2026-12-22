@@ -1,7 +1,6 @@
 (defpackage #:reblocks-tests/actions
   (:use #:cl
         #:rove
-        #:hamcrest/rove
         #:reblocks-tests/utils)
   (:import-from #:reblocks/actions
                 #:generate-action-code
@@ -113,9 +112,7 @@
                           :new-page nil)
         (handle-action-if-needed *current-app*))
 
-      (assert-that action-result
-                   (contains :name "Bob"
-                             :cancel "Cancel")))))
+      (ok (equal action-result '(:name "Bob" :cancel "Cancel"))))))
 
 
 (defclass someapp ()

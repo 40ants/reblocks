@@ -1,7 +1,6 @@
 (defpackage #:reblocks-tests/request-handler
   (:use #:cl
         #:rove
-        #:hamcrest/rove
         #:reblocks-tests/utils)
   (:import-from #:reblocks/app
                 #:defapp
@@ -13,7 +12,7 @@
   (:import-from #:reblocks/response
                 #:get-code
                 #:get-content
-                #:get-custom-headers)
+                #:get-headers)
   
   ;; Just dependencies
   (:import-from #:reblocks/session)
@@ -64,6 +63,6 @@
                   "And response code should be 302")
 
               (testing "And user should be redirected to the same page, but without action parameter."
-                (assert-that (get-custom-headers response)
-                             (has-plist-entries :location "http://localhost/foo/bar?"))))))))))
+                (ok (equal (getf (get-headers response) :location)
+                           "http://localhost/foo/bar?"))))))))))
 

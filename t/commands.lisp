@@ -1,6 +1,5 @@
 (defpackage #:reblocks-tests/commands
   (:use #:cl
-        #:hamcrest/rove
         #:rove)
   (:import-from #:reblocks/commands
                 #:create-command))
@@ -13,10 +12,8 @@
                                   :widget "some-string"
                                   :dom-id 42)))
       (testing "Now we'll check the structure of the response"
-        (assert-that result
-                     (has-plist-entries
-                      :|jsonrpc| "2.0"
-                      :|method| :|updateWidget|
-                      :|params| (has-plist-entries
-                                 :|widget| "some-string"
-                                 :|domId| 42)))))))
+        (let ((params (getf result :|params|)))
+          (ok (equal (getf result :|jsonrpc|) "2.0"))
+          (ok (eq (getf result :|method|) :|updateWidget|))
+          (ok (equal (getf params :|widget|) "some-string"))
+          (ok (eql (getf params :|domId|) 42)))))))
