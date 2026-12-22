@@ -103,6 +103,8 @@
            #:get-interface
            #:get-port
            #:get-server-type
+           #:persistent-session-store
+           #:secure-session-cookie
            #:request-timeout
            #:server-apps
            #:app-http-request-wrapper))

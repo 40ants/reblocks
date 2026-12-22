@@ -17,6 +17,7 @@
                                                    "DOM"
                                                    "AJAX"
                                                    "JSON"
+                                                   "SQL"
                                                    "JSON-RPC"
                                                    "RPC"
                                                    "SBCL"

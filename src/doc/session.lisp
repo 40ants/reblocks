@@ -78,7 +78,7 @@ For example, you might want to store information about the current user if they 
 
 
 (defsection @persistent-sessions (:title "Persistent sessions"
-                                  :ignore-words ("ASDF" "DBI" "HTTPS" "ID" "JSON" "NIL"))
+                                  :ignore-words ("ASDF" "DBI" "HTTPS" "ID" "JSON" "NIL" "SQL"))
   "
 Pass `:persistent-session-store` to `reblocks/server:start` and set
 `:secure-session-cookie t` for HTTPS. The browser sends the same session ID
