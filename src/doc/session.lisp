@@ -60,6 +60,7 @@ For example, you might want to store information about the current user if they 
 
 "
   (login-example reblocks-example)
+  (@persistent-sessions section)
 
   "# API"
   ;; (with-session macro)
@@ -74,6 +75,60 @@ For example, you might want to store information about the current user if they 
   ;; (make-session-middleware function)
   ;; (get-number-of-anonymous-sessions function)
   )
+
+
+(defsection @persistent-sessions (:title "Persistent sessions"
+                                  :ignore-words ("ASDF" "DBI" "HTTPS" "ID" "JSON" "NIL"))
+  "
+Pass `:persistent-session-store` to `reblocks/server:start` and set
+`:secure-session-cookie t` for HTTPS. The browser sends the same session ID
+for both persistent and process-local state. Use
+`reblocks/session:persistent-value` with string keys for serializable
+values and `reblocks/session:delete-persistent-value` to remove them.
+Write changes with `setf`. Pages, widgets, actions and hooks use the
+process-local session accessed by `reblocks/session:get-value`. After a
+restart, the saved values are available and Reblocks creates new pages
+and actions. If the browser sends an action from an old page, Reblocks
+can redirect it to a fresh copy of the page.
+
+The PostgreSQL backend is an optional ASDF subsystem,
+`reblocks/session/postgres`. Load it explicitly before using the backend.
+
+```lisp
+(asdf:load-system :reblocks/session/postgres)
+```
+
+In an ASDF application, declare `reblocks/session/postgres` as a
+dependency. The subsystem provides `make-postgres-store`. Supply a
+function that opens a dedicated DBI connection. By default, the store looks up the table in the connection's
+search path. To use a specific schema, pass its name as a string with
+`:schema` and create the table in that schema. For example, use
+`(reblocks/session/postgres:make-postgres-store #'open-connection :schema \"app_sessions\")` for
+`app_sessions.reblocks_session`.
+
+Use this table definition.
+
+```sql
+CREATE TABLE reblocks_session (
+    id TEXT PRIMARY KEY,
+    session_data TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    expires_at TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX reblocks_session_expires_idx ON reblocks_session (expires_at);
+```
+
+This adapter accepts JSON values and defaults to an absolute lifetime of
+86400 seconds. Schedule `delete-expired-sessions` with a DBI connection
+to reclaim expired rows. Pass the same `:schema` option to the cleanup function.
+
+Custom stores implement Lack's `fetch-session`, `store-session` and
+`remove-session` and Reblocks' `call-with-persistent-session-lock`.
+The lock must cover the entire request, including final storage changes,
+and coordinate servers sharing the store. A fetch must return an
+independent hash table with string keys or NIL for a missing or expired
+session. Write session values during the synchronous request handler.
+")
 
 
 (defexample login-example ()

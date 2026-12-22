@@ -38,6 +38,16 @@
                                                    "REBLOCKS/APP:DEFAPP"
                                                    "CLACK")
                                     :external-links (("Ultralisp" . "https://ultralisp.org")))
+  (0.68.0
+   "
+# Added
+
+* Added optional persistent session storage. Use `reblocks/session:persistent-value`
+  for values that should survive a server restart. Pages, widgets, and action
+  closures remain in process memory.
+* The optional `reblocks/session/postgres` ASDF subsystem provides a PostgreSQL
+  backend with an optional schema name and cleanup for expired sessions.
+")
   (0.67.0 2026-11-08
           "
 # Added

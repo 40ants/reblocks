@@ -52,6 +52,9 @@
 (register-system-packages "lack-middleware-session" '(#:lack.middleware.session
                                                       #:lack.session.store
                                                       #:lack.session.state.cookie
+                                                      #:lack.middleware.session.state
                                                       #:lack.middleware.session.store.memory))
 (register-system-packages "lack-util" '(#:lack.util))
 (register-system-packages "log4cl" '(#:log))
+
+(register-system-packages "cl-dbi" '(#:dbi))
