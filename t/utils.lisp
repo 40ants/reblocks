@@ -1,5 +1,7 @@
 (defpackage #:reblocks-tests/utils
   (:use #:cl)
+  (:import-from #:40ants-routes/with-url
+                #:with-partially-matched-url)
   (:import-from #:alexandria
                 #:with-gensyms
                 #:ensure-symbol
@@ -23,6 +25,7 @@
                 #:prepare-hooks)
   ;; Just to point to dependencies
   (:import-from #:reblocks/request)
+  (:import-from #:reblocks/response)
   (:import-from #:hamcrest/rove
                 #:assert-that
                 #:contains)
@@ -95,7 +98,7 @@
       `(let ((,uri-var ,uri))
          (with-test-session ()
            (with-request (,uri-var ,@filtered-args)
-             (40ants-routes/with-url:with-partially-matched-url
+             (with-partially-matched-url
                  ((reblocks/app:app-routes *current-app*) ,uri-var)
                ,@body)))))))
 
