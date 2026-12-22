@@ -116,7 +116,7 @@ Here are changes made in this release:
 
 Examples of routes for serving favicon and robots.txt:
 
-#+begin_src lisp
+#+begin*src lisp
   ;; static
   (get ("/favicon.ico")
     (list 200
@@ -124,7 +124,7 @@ Examples of routes for serving favicon and robots.txt:
           (asdf:system-relative-pathname :reblocks-ui2-demo "demo/favicons/favicon.ico")))
   (get ("/robots.txt")
     "User-agent: *")
-  #+end_src
+  #+end*src
 
 * Generic function reblocks/server:serve-static-file was removed
 * App can't be bound to the particular hostname anymore. Just start a different servers on a few ports and route traffic using some kind of reverse proxy.
