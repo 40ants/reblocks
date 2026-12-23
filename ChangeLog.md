@@ -2,6 +2,20 @@
 
 # ChangeLog
 
+<a id="x-28REBLOCKS-2FDOC-2FCHANGELOG-3A-3A-7C0-2E68-2E0-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
+
+## 0.68.0
+
+<a id="added"></a>
+
+### Added
+
+* Added optional persistent session storage. Use `reblocks/session:persistent-value`
+  for values that should survive a server restart. Pages, widgets, and action
+  closures remain in process memory.
+* The optional `reblocks/session/postgres` `ASDF` subsystem provides a Postgre`SQL`
+  backend with an optional schema name and cleanup for expired sessions.
+
 <a id="x-28REBLOCKS-2FDOC-2FCHANGELOG-3A-3A-7C0-2E67-2E0-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
 ## 0.67.0 (2026-11-08)
