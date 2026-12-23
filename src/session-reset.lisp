@@ -15,6 +15,13 @@
 
 ;; This function whould be external for reblocks/session package
 ;; to make it easier for end user
-(defun reblocks/session:reset ()
-  "Reset current session."
+(defun reblocks/session:reset-local ()
+  "Discard pages, actions and other in-memory session values."
   (reset-session *session*))
+
+
+(defun reblocks/session:reset ()
+  "Clear all session values and renew the ID."
+  (reblocks/session:reset-local)
+  (reblocks/session::clear-persistent-values)
+  (reblocks/session:renew-id))

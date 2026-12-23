@@ -103,6 +103,8 @@
            #:get-interface
            #:get-port
            #:get-server-type
+           #:persistent-session-store
+           #:secure-session-cookie
            #:request-timeout
            #:server-apps
            #:app-http-request-wrapper))
@@ -129,6 +131,12 @@
               :reader get-interface)
    (server-type :initarg :server-type
                 :reader get-server-type)
+   (persistent-session-store :initarg :persistent-session-store
+                             :initform nil
+                             :reader persistent-session-store)
+   (secure-session-cookie :initarg :secure-session-cookie
+                          :initform nil
+                          :reader secure-session-cookie)
    (handler :initform nil
             :accessor %get-handler)
    (routes :initform (make-initial-server-routes)
@@ -194,7 +202,9 @@
 ")
   (:method ((server server) &key (samesite-policy *default-samesite-policy*))
     (list (cons :session
-                (make-session-middleware :samesite-policy samesite-policy))
+                (make-session-middleware :samesite-policy samesite-policy
+                                         :persistent-store (persistent-session-store server)
+                                         :secure-cookie (secure-session-cookie server)))
           (cons :app
                 (lambda (env)
                   (handle-http-request server env))))))
@@ -253,6 +263,8 @@
                     (interface "localhost")
                     (server-type :hunchentoot)
                     (server-class 'server)
+                    persistent-session-store
+                    secure-session-cookie
                     (request-timeout *default-request-timeout*))
   "Makes a webserver instance.
 Make instance, then start it with ``start`` method."
@@ -260,6 +272,8 @@ Make instance, then start it with ``start`` method."
                  :port port
                  :interface interface
                  :server-type server-type
+                 :persistent-session-store persistent-session-store
+                 :secure-session-cookie secure-session-cookie
                  :request-timeout request-timeout))
 
 
@@ -488,6 +502,8 @@ If server is already started, then logs a warning and does nothing."
               (samesite-policy :lax)
               apps
               (server-class 'server)
+              persistent-session-store
+              secure-session-cookie
               (request-timeout *default-request-timeout*)
               (disable-welcome-app nil))
   "Starts reblocks framework hooked into Clack server.
@@ -520,6 +536,8 @@ If server is already started, then logs a warning and does nothing."
                          :port port
                          :server-type server-type
                          :server-class server-class
+                         :persistent-session-store persistent-session-store
+                         :secure-session-cookie secure-session-cookie
                          :request-timeout request-timeout))
       (setf (gethash (cons interface port) *servers*)
             server)
